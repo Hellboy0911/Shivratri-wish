@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Maha Shivratri</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(180deg, #000000, #0b0033, #1a0033);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: center;
+}
+
+/* MAIN WISH SECTION */
+.main {
+  padding: 25px 15px 10px;
+}
+
+.title {
+  font-size: 26px;
+  color: gold;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 15px;
+  opacity: 0.8;
+}
+
+/* Shiva image */
+.shiva {
+  width: 200px;
+  margin: 15px auto;
+  border-radius: 12px;
+  box-shadow: 0 0 25px #6f00ff;
+}
+
+.blessing {
+  font-size: 17px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+.from {
+  margin-top: 12px;
+  font-size: 20px;
+  color: #00ffd5;
+  font-weight: bold;
+}
+
+/* GENERATOR SECTION */
+.generator {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  padding: 18px 15px 25px;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+.gen-title {
+  font-size: 16px;
+  margin-bottom: 10px;
+  opacity: 0.8;
+}
+
+input {
+  width: 85%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+button {
+  padding: 11px 16px;
+  margin: 5px;
+  border-radius: 8px;
+  border: none;
+  font-size: 15px;
+  background: linear-gradient(45deg, #ff6600, #ff3300);
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.link-box {
+  font-size: 12px;
+  margin-top: 8px;
+  word-wrap: break-word;
+  opacity: 0.8;
+}
+
+.footer {
+  font-size: 11px;
+  margin-top: 8px;
+  opacity: 0.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MAIN WISH -->
+<div class="main">
+
+<div class="title">🕉️ Happy Maha Shivratri 🕉️</div>
+<div class="subtitle">Har Har Mahadev 🔱</div>
+
+<img class="shiva"
+src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Shiva_statue_Rishikesh.jpg/512px-Shiva_statue_Rishikesh.jpg"
+alt="Shiva">
+
+<div class="blessing">
+May Mahadev remove all darkness from your life<br>
+and fill it with strength & peace 🙏
+</div>
+
+<div id="fromName" class="from"></div>
+
+</div>
+
+<!-- GENERATOR -->
+<div class="generator">
+
+<div class="gen-title">Create your own wish link 👇</div>
+
+<input type="text" id="nameInput" placeholder="Enter your name">
+
+<br>
+
+<button onclick="generateLink()">Generate Link</button>
+<button onclick="shareWhatsApp()">Share WhatsApp</button>
+
+<div id="generatedLink" class="link-box"></div>
+
+<div class="footer">Made with devotion ❤️</div>
+
+</div>
+
+<script>
+// Show name from URL
+const params = new URLSearchParams(window.location.search);
+const name = params.get("name");
+
+if (name) {
+  document.getElementById("fromName").innerText =
+    "From: " + decodeURIComponent(name) + " ❤️";
+}
+
+// Generate link
+function generateLink() {
+  const input = document.getElementById("nameInput").value.trim();
+  if (!input) {
+    alert("Enter your name first");
+    return;
+  }
+
+  const link =
+    window.location.origin +
+    window.location.pathname +
+    "?name=" +
+    encodeURIComponent(input);
+
+  document.getElementById("generatedLink").innerHTML =
+    "Your Link:<br>" + link;
+}
+
+// WhatsApp share
+function shareWhatsApp() {
+  const input = document.getElementById("nameInput").value.trim();
+  if (!input) {
+    alert("Enter your name first");
+    return;
+  }
+
+  const link =
+    window.location.origin +
+    window.location.pathname +
+    "?name=" +
+    encodeURIComponent(input);
+
+  const msg =
+    "🕉️ Har Har Mahadev 🔱\nSee your Shivratri wish 👇\n" + link;
+
+  window.open(
+    "https://wa.me/?text=" + encodeURIComponent(msg),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
